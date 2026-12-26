@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal Informasi & Pendaftaran Satuan Penegak Disiplin (SPD) 2026 Politeknik Statistika STIS." />
+  <title>SPD 2026 — Portal Kedisiplinan & Pendaftaran | Politeknik Statistika STIS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN SYSTEM & TOKENS (MIDNIGHT SAPPHIRE & ELECTRIC CYAN THEME)
+       ===================================================================== */
+    :root {
+      --bg-void: #020617;
+      --bg-deep: #040d21;
+      --bg-surface: rgba(8, 20, 46, 0.62);
+      --bg-surface-strong: rgba(10, 26, 58, 0.82);
+
+      --blue-100: #dbeafe;
+      --blue-300: #93c5fd;
+      --blue-400: #60a5fa;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --cyan-300: #67e8f9;
+      --cyan-400: #22d3ee;
+      --cyan-500: #06b6d4;
+      --sky-400: #38bdf8;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(56, 189, 248, 0.16);
+      --border-bright: rgba(56, 189, 248, 0.45);
+      --glow-blue: rgba(37, 99, 235, 0.42);
+      --glow-cyan: rgba(34, 211, 238, 0.35);
+
+      --danger: #f87171;
+      --success: #38bdf8;
+      --warning: #fbbf24;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --nav-height: 76px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(29, 78, 216, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 24%, rgba(6, 182, 212, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.2), transparent 50%),
+        linear-gradient(180deg, #020617 0%, #030b1d 52%, #020617 100%);
+      line-height: 1.65;
+    }
+
+    ::selection {
+      background: rgba(56, 189, 248, 0.32);
+      color: #ffffff;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #1d4ed8, #06b6d4);
+      border-radius: 999px;
+      border: 2px solid #020617;
+    }
+
+    /* =====================================================================
+       2. ATMOSPHERIC BACKGROUND LAYERS
+       ===================================================================== */
+    #constellation-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+    }
+
+    .aurora-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -120px;
+      left: -100px;
+      background: radial-gradient(circle, #2563eb, transparent 68%);
+      animation: driftOrb1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      top: 18%;
+      right: -130px;
+      background: radial-gradient(circle, #06b6d4, transparent 70%);
+      animation: driftOrb2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 540px;
+      height: 540px;
+      bottom: -180px;
+      left: 32%;
+      background: radial-gradient(circle, #1d4ed8, transparent 70%);
+      animation: driftOrb3 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOrb1 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(110px, 85px) scale(1.16); }
+    }
+    @keyframes driftOrb2 {
+      from { transform: translate(0, 0) scale(1.05); }
+      to { transform: translate(-90px, 120px) scale(0.92); }
+    }
+    @keyframes driftOrb3 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-120px, -90px) scale(1.12); }
+    }
+
+    /* Top Scroll Progress Beam */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 120;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #22d3ee, #60a5fa);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+      transition: width 0.08s linear;
+    }
+
+    main, header, footer, .marquee-section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =====================================================================
+       3. NAVIGATION BAR
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s var(--ease-out-expo), border-color 0.35s, backdrop-filter 0.35s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(2, 8, 24, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--border-subtle);
+      box-shadow: 0 12px 36px rgba(2, 6, 23, 0.55);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(6, 182, 212, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.35);
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s;
+    }
+
+    .brand:hover .brand-icon {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.55);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--cyan-300);
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 22, 50, 0.55);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-pill);
+      transition: color 0.25s, background 0.25s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--cyan-400);
+      box-shadow: 0 0 8px var(--cyan-400);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: rgba(10, 26, 58, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      place-items: center;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .nav-toggle:hover {
+      border-color: var(--border-bright);
+      background: rgba(37, 99, 235, 0.24);
+    }
+
+    /* =====================================================================
+       4. BUTTONS (SHIMMER & GLASS)
+       ===================================================================== */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s, border-color 0.28s, background 0.28s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.84rem;
+      border-radius: 11px;
+    }
+
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 52%, #06b6d4 100%);
+      border-color: rgba(147, 197, 253, 0.45);
+      box-shadow: 0 8px 28px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.34) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.65s var(--ease-out-expo);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 38px rgba(14, 165, 233, 0.52), 0 0 24px rgba(34, 211, 238, 0.38);
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(120%);
+    }
+
+    .btn-glass {
+      color: var(--blue-100);
+      background: rgba(10, 26, 58, 0.55);
+      border-color: var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-glass:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      background: rgba(37, 99, 235, 0.24);
+      border-color: var(--border-bright);
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.28);
+    }
+
+    /* =====================================================================
+       5. HERO SECTION & 3D HOLOGRAPHIC EMBLEM
+       ===================================================================== */
+    .hero {
+      padding: 68px 0 88px;
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 182, 212, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--cyan-300);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .pulse-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan-400);
+      box-shadow: 0 0 10px var(--cyan-400);
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan-400);
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.2vw, 4.15rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .gradient-shimmer {
+      background: linear-gradient(90deg, #93c5fd 0%, #38bdf8 30%, #e0f2fe 50%, #3b82f6 72%, #22d3ee 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 5.5s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 220% center; }
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 14px;
+    }
+
+    .typewriter-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--sky-400);
+      margin-bottom: 34px;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--cyan-400);
+      box-shadow: 0 0 8px var(--cyan-400);
+      animation: blink 0.85s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 380px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(56, 189, 248, 0.14);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+
+    .metric-item span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* 3D Holographic Visual Card */
+    .hero-visual {
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .holo-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 30px;
+      padding: 28px;
+      background: linear-gradient(155deg, rgba(14, 34, 77, 0.72), rgba(4, 13, 33, 0.86));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow:
+        0 30px 70px rgba(2, 6, 23, 0.75),
+        0 0 55px rgba(37, 99, 235, 0.28),
+        inset 0 1px 0 rgba(186, 230, 253, 0.28);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      overflow: hidden;
+    }
+
+    .holo-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.24), transparent 60%);
+    }
+
+    .holo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan-300);
+      letter-spacing: 0.08em;
+      z-index: 2;
+    }
+
+    .holo-stage {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      margin: 14px 0;
+    }
+
+    .radar-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .ring-outer {
+      width: 248px;
+      height: 248px;
+      border-style: dashed;
+      border-color: rgba(56, 189, 248, 0.36);
+      animation: spinCW 28s linear infinite;
+    }
+
+    .ring-mid {
+      width: 192px;
+      height: 192px;
+      border: 2px solid transparent;
+      border-top-color: var(--cyan-400);
+      border-right-color: var(--blue-500);
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5));
+      animation: spinCCW 10s linear infinite;
+    }
+
+    .ring-sweep {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(34, 211, 238, 0.22) 0deg, transparent 70deg, transparent 360deg);
+      animation: spinCW 6s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      margin-left: -4.5px;
+      border-radius: 50%;
+      background: var(--cyan-300);
+      box-shadow: 0 0 14px var(--cyan-400), 0 0 24px var(--blue-500);
+    }
+
+    .shield-core {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(6, 182, 212, 0.32));
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      box-shadow: 0 0 42px rgba(34, 211, 238, 0.4), inset 0 0 24px rgba(147, 197, 253, 0.24);
+      animation: floatCore 4.2s ease-in-out infinite;
+    }
+
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+    @keyframes floatCore {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .holo-footer {
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-chip {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(2, 10, 28, 0.68);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .mini-chip span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .mini-chip strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--blue-100);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       6. INFINITE MARQUEE RIBBON
+       ===================================================================== */
+    .marquee-section {
+      overflow: hidden;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(4, 15, 38, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 16px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 40px;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-section:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 40px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--blue-300);
+      white-space: nowrap;
+    }
+
+    .marquee-diamond {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--cyan-400);
+      box-shadow: 0 0 10px var(--cyan-400);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       7. SECTION HEADINGS & SPOTLIGHT CARDS
+       ===================================================================== */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-300);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Mouse-Tracking Radial Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.35s, box-shadow 0.35s;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(56, 189, 248, 0.18),
+        transparent 52%
+      );
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.6), 0 0 32px rgba(37, 99, 235, 0.22);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .bento-card {
+      padding: 30px;
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: var(--cyan-300);
+      margin-bottom: 20px;
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.25);
+    }
+
+    .bento-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .bento-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* =====================================================================
+       8. TIMELINE & INTERACTIVE CHECKLIST
+       ===================================================================== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .panel-box {
+      padding: 34px;
+    }
+
+    .panel-box h3 {
+      font-size: 1.38rem;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .timeline-track {
+      position: absolute;
+      left: 11px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: rgba(56, 189, 248, 0.16);
+      border-radius: 2px;
+    }
+
+    .timeline-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, #2563eb, #22d3ee);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+      border-radius: 2px;
+      transition: height 0.25s ease-out;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -30px;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-void);
+      border: 2px solid var(--cyan-400);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.75);
+    }
+
+    .timeline-date {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan-300);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.02rem;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Checklist */
+    .readiness-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan-300);
+    }
+
+    .progress-shell {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #22d3ee);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+      transition: width 0.4s var(--ease-out-expo);
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(2, 10, 28, 0.56);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .check-item:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(14, 34, 77, 0.5);
+    }
+
+    .check-item.checked {
+      border-color: rgba(34, 211, 238, 0.52);
+      background: rgba(6, 182, 212, 0.12);
+    }
+
+    .check-item input {
+      accent-color: #22d3ee;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item span {
+      font-size: 0.92rem;
+      color: var(--blue-100);
+    }
+
+    .readiness-note {
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      min-height: 22px;
+    }
+
+    /* =====================================================================
+       9. REGISTRATION FORM & SPREADSHEET SYNC STATUS
+       ===================================================================== */
+    .form-card {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      background: rgba(251, 191, 36, 0.08);
+      color: #fde68a;
+    }
+
+    .sync-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+    }
+
+    .sync-badge.connected {
+      border-color: rgba(34, 211, 238, 0.4);
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--cyan-300);
+    }
+
+    .sync-badge.connected .dot {
+      background: var(--cyan-400);
+      box-shadow: 0 0 8px var(--cyan-400);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--blue-100);
+    }
+
+    .field label .opt {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(2, 10, 28, 0.72);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .input-ctrl::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-ctrl:focus {
+      border-color: var(--cyan-400);
+      background: rgba(6, 18, 44, 0.9);
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.14), 0 0 22px rgba(37, 99, 235, 0.3);
+    }
+
+    .input-ctrl.has-error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+    }
+
+    textarea.input-ctrl {
+      resize: vertical;
+      min-height: 112px;
+    }
+
+    .error-msg {
+      min-height: 16px;
+      font-size: 0.78rem;
+      color: var(--danger);
+    }
+
+    .form-submit-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2.4px solid rgba(255, 255, 255, 0.32);
+      border-top-color: #ffffff;
+      animation: spinCW 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn.loading .spinner { display: inline-block; }
+    .btn.loading { pointer-events: none; opacity: 0.88; }
+
+    /* Local Submission History */
+    .history-wrap {
+      max-width: 780px;
+      margin: 28px auto 0;
+      padding: 24px 28px;
+    }
+
+    .history-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .history-head h4 {
+      font-size: 0.98rem;
+      color: var(--blue-100);
+    }
+
+    .history-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cyan-300);
+      background: rgba(6, 182, 212, 0.14);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      margin-left: 8px;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-empty {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(2, 10, 28, 0.62);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .history-info strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    .history-info span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-icon-sm {
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(14, 34, 77, 0.55);
+      color: var(--cyan-300);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-icon-sm:hover {
+      background: rgba(37, 99, 235, 0.3);
+      border-color: var(--cyan-400);
+    }
+
+    .btn-icon-sm.danger {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.3);
+    }
+
+    .btn-icon-sm.danger:hover {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: var(--danger);
+    }
+
+    /* =====================================================================
+       10. FOOTER
+       ===================================================================== */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(2, 6, 20, 0.85);
+      backdrop-filter: blur(14px);
+      padding: 58px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 38px;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 14px;
+      max-width: 360px;
+    }
+
+    .footer h4 {
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-list a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-list a:hover {
+      color: var(--cyan-300);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--blue-300);
+      background: rgba(10, 26, 58, 0.65);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .social-link:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      border-color: var(--cyan-400);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.42);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      border-top: 1px solid rgba(56, 189, 248, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       11. MODAL, TOAST, BACK-TO-TOP & SCROLL REVEAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 26px;
+      padding: 36px 30px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(10, 26, 62, 0.96), rgba(3, 10, 28, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(34, 211, 238, 0.25);
+      transform: scale(0.9) translateY(16px);
+      transition: transform 0.38s var(--ease-out-expo);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .check-anim {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      display: block;
+    }
+
+    .check-anim circle {
+      stroke: #22d3ee;
+      stroke-width: 3;
+      fill: rgba(6, 182, 212, 0.12);
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+    }
+
+    .check-anim path {
+      stroke: #e0f2fe;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+    }
+
+    .modal-backdrop.open .check-anim circle {
+      animation: drawStroke 0.65s var(--ease-out-expo) forwards;
+    }
+
+    .modal-backdrop.open .check-anim path {
+      animation: drawStroke 0.45s var(--ease-out-expo) 0.35s forwards;
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .reg-code-box {
+      margin: 18px 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(2, 10, 28, 0.85);
+      border: 1px dashed rgba(56, 189, 248, 0.5);
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--cyan-300);
+    }
+
+    .modal-summary {
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 250;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(7, 22, 54, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(34, 211, 238, 0.3);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.3s var(--ease-out-expo);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Back to Top */
+    #back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(8, 24, 58, 0.84);
+      color: var(--cyan-300);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #back-to-top:hover {
+      background: rgba(37, 99, 235, 0.42);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.45);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s var(--ease-out-expo), transform 0.72s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       12. RESPONSIVE & REDUCED MOTION
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .hero { padding: 48px 0 72px; min-height: auto; }
+      .hero-grid,
+      .bento-grid,
+      .split-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual { order: -1; }
+      .holo-card { max-width: 340px; }
+      .nav-links {
+        position: fixed;
+        top: calc(var(--nav-height) + 10px);
+        left: 20px;
+        right: 20px;
+        flex-direction: column;
+        padding: 14px;
+        border-radius: 20px;
+        background: rgba(3, 12, 32, 0.96);
+        border-color: rgba(56, 189, 248, 0.35);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+        opacity: 0;
+        transform: translateY(-12px);
+        pointer-events: none;
+        transition: opacity 0.25s, transform 0.3s var(--ease-out-expo);
+      }
+      .nav-links.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .nav-link { width: 100%; text-align: center; }
+      .nav-toggle { display: grid; }
+      .nav-actions .btn { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 68px 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-card, .panel-box { padding: 24px; }
+      .hero-metrics { gap: 14px; }
+      .metric-item strong { font-size: 1.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Atmospheric Background Layers -->
+  <div class="aurora-wrap" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.2C4 16.5 7.4 20.9 12 22.5C16.6 20.9 20 16.5 20 11.2V5.5L12 2Z" stroke="#67e8f9" stroke-width="1.8" fill="rgba(37,99,235,0.28)"/>
+            <path d="M8.5 12.2L10.8 14.5L15.8 9.2" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>SPD STIS</strong>
+          <span>PORTAL • 2026</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+          <li><a href="#profil" class="nav-link">Profil</a></li>
+          <li><a href="#jadwal" class="nav-link">Jadwal & Syarat</a></li>
+          <li><a href="#daftar" class="nav-link">Pendaftaran</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#daftar" class="btn btn-primary btn-sm">Daftar Sekarang</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7" stroke-linecap="round"/>
+            <line x1="4" y1="12" x2="20" y2="12" stroke-linecap="round"/>
+            <line x1="4" y1="17" x2="20" y2="17" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO / HEADER & JUDUL UTAMA -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal visible">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            OPEN RECRUITMENT • POLITEKNIK STATISTIKA STIS
+          </div>
+
+          <h1 class="hero-title">
+            Satuan Penegak<br />
+            <span class="gradient-shimmer">Disiplin (SPD) 2026</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Garda terdepan dalam menjaga ketertiban, menumbuhkan integritas, dan mendampingi penerapan tata tertib mahasiswa secara humanis, objektif, dan terukur.
+          </p>
+
+          <div class="typewriter-line" aria-live="polite">
+            <span>&gt;</span>
+            <span id="typewriter-text"></span>
+            <span class="cursor-blink" aria-hidden="true"></span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#daftar" class="btn btn-primary">
+              Ajukan Pendaftaran
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#jadwal" class="btn btn-glass">Lihat Jadwal & Syarat</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong class="counter" data-target="4">0</strong>
+              <span>Tahap Seleksi</span>
+            </div>
+            <div class="metric-item">
+              <strong class="counter" data-target="100" data-suffix="%">0%</strong>
+              <span>Komitmen Integritas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Holographic Emblem Visual -->
+        <div class="hero-visual reveal visible">
+          <div class="holo-card" id="hero-tilt">
+            <div class="holo-header">
+              <span>// SYSTEM: ACTIVE</span>
+              <span>ID: SPD-2026</span>
+            </div>
+
+            <div class="holo-stage" aria-hidden="true">
+              <div class="radar-ring ring-sweep"></div>
+              <div class="radar-ring ring-outer"><span class="orbit-dot"></span></div>
+              <div class="radar-ring ring-mid"></div>
+              <div class="shield-core">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L4 5.5V11.2C4 16.5 7.4 20.9 12 22.5C16.6 20.9 20 16.5 20 11.2V5.5L12 2Z" stroke="#bae6fd" stroke-width="1.6" fill="rgba(14,165,233,0.22)"/>
+                  <path d="M8.5 12.2L10.8 14.5L15.8 9.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="holo-footer">
+              <div class="mini-chip">
+                <span>PENDEKATAN</span>
+                <strong>Humanis & Tegas</strong>
+              </div>
+              <div class="mini-chip">
+                <span>PRINSIP KERJA</span>
+                <strong>Berbasis Data</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Marquee Ribbon -->
+    <div class="marquee-section" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">DISIPLIN <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">INTEGRITAS <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">HUMANIS <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">AKUNTABEL <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">RESPONSIF <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">OBJEKTIF <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">BERBASIS DATA <span class="marquee-diamond"></span></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="marquee-item">DISIPLIN <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">INTEGRITAS <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">HUMANIS <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">AKUNTABEL <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">RESPONSIF <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">OBJEKTIF <span class="marquee-diamond"></span></div>
+        <div class="marquee-item">BERBASIS DATA <span class="marquee-diamond"></span></div>
+      </div>
+    </div>
+
+    <!-- 2. PROFIL SINGKAT (BENTO GRID SPOTLIGHT) -->
+    <section id="profil" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">◆ PROFIL ORGANISASI</span>
+          <h2 class="section-title">Menjaga Ketertiban dengan Standar Modern</h2>
+          <p class="section-desc">
+            SPD hadir bukan sekadar menindak pelanggaran, melainkan membangun ekosistem kampus yang sadar aturan, transparan, dan saling menghargai.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="spotlight-card bento-card reveal" data-spotlight>
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 2L4 5.5V11.2C4 16.5 7.4 20.9 12 22.5C16.6 20.9 20 16.5 20 11.2V5.5L12 2Z" stroke-linejoin="round"/>
+                <circle cx="12" cy="11.5" r="2.5"/>
+              </svg>
+            </div>
+            <h3>Pengawasan Humanis & Adil</h3>
+            <p>
+              Setiap penegakan aturan dilakukan dengan komunikasi santun, konsisten tanpa pandang bulu, serta mengutamakan edukasi sebelum sanksi.
+            </p>
+          </article>
+
+          <article class="spotlight-card bento-card reveal" data-spotlight>
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Evaluasi Berbasis Data</h3>
+            <p>
+              Rekapitulasi kedisiplinan, absensi apel, dan evaluasi tren pelanggaran dicatat rapi secara digital untuk keputusan yang objektif dan akurat.
+            </p>
+          </article>
+
+          <article class="spotlight-card bento-card reveal" data-spotlight>
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-linecap="round"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Teladan & Sinergi Kampus</h3>
+            <p>
+              Anggota SPD menjadi representasi kedisiplinan sekaligus mitra kolaboratif bagi civitas akademika dalam setiap kegiatan kampus.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JADWAL & SYARAT PENDAFTARAN -->
+    <section id="jadwal" class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">◆ INFORMASI SELEKSI</span>
+          <h2 class="section-title">Jadwal & Persyaratan Peserta</h2>
+          <p class="section-desc">
+            Pastikan kamu mencermati tahapan seleksi (jadwal dapat disesuaikan panitia) dan cek kesiapan persyaratanmu di bawah ini.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <!-- Timeline Column -->
+          <div class="spotlight-card panel-box reveal" data-spotlight>
+            <h3>Linimasa Seleksi</h3>
+            <p class="panel-sub">Garis indikator biru akan terisi otomatis saat kamu menggulir halaman.</p>
+
+            <div class="timeline" id="timeline-container">
+              <div class="timeline-track">
+                <div class="timeline-fill" id="timeline-fill"></div>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <span class="timeline-date">01 – 10 JANUARI 2027</span>
+                <h4>Pendaftaran Online</h4>
+                <p>Pengisian formulir profil singkat, kontak aktif, dan motivasi bergabung.</p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <span class="timeline-date">12 – 14 JANUARI 2027</span>
+                <h4>Seleksi Administrasi & Studi Kasus</h4>
+                <p>Peninjauan kelengkapan berkas dan pemetaan solusi praktis.</p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <span class="timeline-date">16 – 18 JANUARI 2027</span>
+                <h4>Tes Wawancara & Komitmen</h4>
+                <p>Sesi pendalaman motivasi, integritas, dan kesiapan bekerja dalam tim.</p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <span class="timeline-date">22 JANUARI 2027</span>
+                <h4>Pengumuman Final</h4>
+                <p>Publikasi daftar peserta terpilih melalui kanal informasi resmi SPD.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Requirement Checklist Column -->
+          <div class="spotlight-card panel-box reveal" data-spotlight>
+            <h3>Checklist Persyaratan</h3>
+            <p class="panel-sub">Centang poin yang sudah kamu penuhi untuk mengecek tingkat kesiapanmu.</p>
+
+            <div class="readiness-head">
+              <span>TINGKAT KESIAPAN</span>
+              <span id="req-percent">0%</span>
+            </div>
+            <div class="progress-shell">
+              <div class="progress-fill" id="req-bar"></div>
+            </div>
+
+            <div class="checklist">
+              <label class="check-item">
+                <input type="checkbox" class="req-check" />
+                <span>Mahasiswa aktif Politeknik Statistika STIS.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="req-check" />
+                <span>Memiliki integritas tinggi serta rekam jejak kedisiplinan yang baik.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="req-check" />
+                <span>Siap berkomitmen penuh selama 1 periode kepengurusan.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="req-check" />
+                <span>Mampu mengelola waktu antara perkuliahan dan tugas organisasi.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="req-check" />
+                <span>Siap berkolaborasi dan menjunjung sikap santun saat bertugas.</span>
+              </label>
+            </div>
+
+            <p class="readiness-note" id="req-message">
+              Centang seluruh persyaratan untuk memastikan kamu siap mendaftar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FORMULIR PENDAFTARAN INTERAKTIF -->
+    <section id="daftar" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">◆ FORMULIR INTERAKTIF</span>
+          <h2 class="section-title">Daftar Menjadi Bagian dari SPD</h2>
+          <p class="section-desc">
+            Isi data di bawah ini dengan lengkap. Data akan dikirim langsung ke spreadsheet panitia setelah tautan Google Apps Script diatur, dan tetap tersimpan di riwayat lokal perangkatmu.
+          </p>
+        </div>
+
+        <div class="spotlight-card form-card reveal" data-spotlight>
+          <div class="sync-badge" id="sync-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="sync-text">Mode Demo Lokal — belum dihubungkan ke Google Sheets</span>
+          </div>
+
+          <form id="form-spd" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="nama">Nama Lengkap *</label>
+                <input type="text" id="nama" class="input-ctrl" placeholder="Contoh: Langgeng Wijaya Saragih" autocomplete="name" />
+                <span class="error-msg" id="err-nama"></span>
+              </div>
+
+              <div class="field">
+                <label for="nim">NIM <span class="opt">(Opsional)</span></label>
+                <input type="text" id="nim" class="input-ctrl" placeholder="Contoh: 222614401" inputmode="numeric" />
+                <span class="error-msg" id="err-nim"></span>
+              </div>
+
+              <div class="field full">
+                <label for="kontak">Email / No. WhatsApp *</label>
+                <input type="text" id="kontak" class="input-ctrl" placeholder="08xxxxxxxxxx atau nama@stis.ac.id" />
+                <span class="error-msg" id="err-kontak"></span>
+              </div>
+
+              <div class="field full">
+                <label for="alasan">Motivasi Singkat *</label>
+                <textarea id="alasan" class="input-ctrl" placeholder="Ceritakan secara singkat mengapa kamu tertarik bergabung dan kontribusi yang ingin diberikan..."></textarea>
+                <span class="error-msg" id="err-alasan"></span>
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <span class="form-hint" id="form-hint">* Wajib diisi. Riwayat perangkat tersimpan di browser lokal.</span>
+              <button type="submit" class="btn btn-primary" id="btn-submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="btn-label">Kirim Pendaftaran</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Local History Panel -->
+        <div class="spotlight-card history-wrap reveal" data-spotlight>
+          <div class="history-head">
+            <h4>Riwayat Pendaftaran di Perangkat Ini <span class="history-badge" id="history-count">0 Data</span></h4>
+            <button type="button" class="btn-icon-sm danger" id="btn-clear-history" style="display: none;">Hapus Semua</button>
+          </div>
+          <div class="history-list" id="history-list">
+            <p class="history-empty">Belum ada pendaftaran tercatat di perangkat ini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#beranda" class="brand" style="display:inline-flex;">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L4 5.5V11.2C4 16.5 7.4 20.9 12 22.5C16.6 20.9 20 16.5 20 11.2V5.5L12 2Z" stroke="#67e8f9" stroke-width="1.8" fill="rgba(37,99,235,0.28)"/>
+                <path d="M8.5 12.2L10.8 14.5L15.8 9.2" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <strong>SPD STIS 2026</strong>
+              <span>DISIPLIN • INTEGRITAS</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Portal informasi dan pendaftaran resmi studi kasus Satuan Penegak Disiplin — Politeknik Statistika STIS, Jl. Otto Iskandardinata No.64C, Jatinegara, Jakarta Timur 13330.
+          </p>
+          <div class="social-row">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="https://github.com/saragihlanggeng-lang" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="mailto:spd@stis.ac.id" class="social-link" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigasi Cepat</h4>
+          <ul class="footer-list">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#profil">Profil Organisasi</a></li>
+            <li><a href="#jadwal">Jadwal & Syarat</a></li>
+            <li><a href="#daftar">Formulir Pendaftaran</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kontak Panitia</h4>
+          <ul class="footer-list">
+            <li>Email: <a href="mailto:spd@stis.ac.id">spd@stis.ac.id</a></li>
+            <li>WhatsApp: <span>08xx-xxxx-xxxx (Narahubung)</span></li>
+            <li>Instagram: <span>@spd.stis</span></li>
+            <li>Lokasi: <span>Kampus Politeknik Statistika STIS</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Satuan Penegak Disiplin (SPD) — Politeknik Statistika STIS.</span>
+        <span>Dibuat untuk studi kasus antarmuka web interaktif.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Success Confirmation Modal -->
+  <div class="modal-backdrop" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Tutup">&times;</button>
+
+      <svg class="check-anim" viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="40" cy="40" r="34" />
+        <path d="M26 41L36 51L55 30" />
+      </svg>
+
+      <h3 id="modal-title" style="font-size: 1.4rem; margin-bottom: 6px;">Pendaftaran Berhasil!</h3>
+      <p id="modal-subtitle" style="font-size: 0.9rem; color: var(--text-secondary);">
+        Simpan kode registrasi di bawah ini sebagai bukti pendaftaran.
+      </p>
+
+      <div class="reg-code-box" id="modal-code">SPD-26-0000</div>
+
+      <div class="modal-summary" id="modal-summary"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-glass btn-sm" id="btn-copy-code">Salin Kode</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modal-ok">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="back-to-top" aria-label="Kembali ke atas">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+      <path d="M18 15l-6-6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- =====================================================================
+       13. HIGH-END INTERACTIVE ENGINE (VANILLA ES6+ JS)
+       ===================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         KONFIGURASI GOOGLE SHEETS (GOOGLE APPS SCRIPT WEB APP)
+         Tempel URL Web App yang berakhiran /exec di antara tanda kutip ini:
+         Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
+         Jika dikosongkan, formulir otomatis berjalan dalam Mode Demo Lokal.
+         ------------------------------------------------------------------- */
+      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwXwv9qvUO1MqXiLpHqE3y9_wgXbh4DitwwuPN0wtlDvTuVVGtRCsKWWr6THBZrhBAu/exec';
+      const isSheetConfigured = GOOGLE_SCRIPT_URL.trim().startsWith('https://script.google.com/');
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const STORAGE_KEY = 'spd_2026_registrations_v2';
+
+      /* Update status koneksi spreadsheet pada tampilan formulir */
+      const syncBadge = document.getElementById('sync-badge');
+      const syncText = document.getElementById('sync-text');
+      const formHint = document.getElementById('form-hint');
+      if (isSheetConfigured) {
+        syncBadge.classList.add('connected');
+        syncText.textContent = 'Terhubung ke Google Sheets Panitia';
+        formHint.textContent = '* Wajib diisi. Data otomatis masuk ke Spreadsheet dan dicatat di perangkat ini.';
+      }
+
+      /* ---------- Utility: Toast Notification ---------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+
+      /* ---------- 1. Interactive Blue Constellation + Burst Canvas ---------- */
+      const canvas = document.getElementById('constellation-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let sparks = [];
+      const mouse = { x: null, y: null, radius: 145 };
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(Math.floor((width * height) / 17000), 85);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.48,
+          vy: (Math.random() - 0.5) * 0.48,
+          r: Math.random() * 1.9 + 0.9,
+          hue: Math.random() > 0.45 ? '56, 189, 248' : '37, 99, 235'
+        }));
+      }
+
+      function spawnBurst(cx, cy) {
+        if (reducedMotion) return;
+        const colors = ['34,211,238', '56,189,248', '96,165,250', '224,242,254'];
+        for (let i = 0; i < 65; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6.5 + 2;
+          sparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            life: 1,
+            decay: Math.random() * 0.018 + 0.012,
+            size: Math.random() * 3.4 + 1.5,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      let rafId = null;
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (!reducedMotion) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+          }
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              const alpha = (1 - dist / 130) * 0.24;
+              ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+              ctx.lineWidth = 0.85;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouse.radius) {
+              const alpha = (1 - dist / mouse.radius) * 0.42;
+              ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = `rgba(${p.hue}, 0.8)`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.1;
+          s.vx *= 0.985;
+          s.life -= s.decay;
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(${s.color}, ${s.life})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!document.hidden) {
+          rafId = requestAnimationFrame(animateCanvas);
+        }
+      }
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      window.addEventListener('pointermove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !reducedMotion) {
+          cancelAnimationFrame(rafId);
+          animateCanvas();
+        }
+      });
+
+      resizeCanvas();
+      animateCanvas();
+
+      /* ---------- 2. Scroll UI (Progress, Navbar, Timeline Beam, Back-to-Top) ---------- */
+      const scrollBar = document.getElementById('scroll-progress');
+      const navbar = document.getElementById('navbar');
+      const backToTop = document.getElementById('back-to-top');
+      const timelineContainer = document.getElementById('timeline-container');
+      const timelineFill = document.getElementById('timeline-fill');
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        scrollBar.style.width = `${pct}%`;
+
+        navbar.classList.toggle('scrolled', scrollTop > 24);
+        backToTop.classList.toggle('visible', scrollTop > 420);
+
+        if (timelineContainer && timelineFill) {
+          const rect = timelineContainer.getBoundingClientRect();
+          const triggerStart = window.innerHeight * 0.78;
+          const progress = (triggerStart - rect.top) / rect.height;
+          timelineFill.style.height = `${Math.min(100, Math.max(0, progress * 100))}%`;
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      updateScrollUI();
+
+      /* ---------- 3. Mobile Nav Drawer ---------- */
+      const navToggle = document.getElementById('nav-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      navToggle.addEventListener('click', () => {
+        const isOpen = navMenu.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ---------- 4. Active Nav Scroll Spy ---------- */
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((a) => {
+              a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-40% 0px -50% 0px' });
+      sections.forEach((s) => spyObserver.observe(s));
+
+      /* ---------- 5. Typewriter Effect ---------- */
+      const typeEl = document.getElementById('typewriter-text');
+      const phrases = [
+        'Menegakkan aturan secara humanis & objektif.',
+        'Membangun budaya disiplin yang berintegritas.',
+        'Rekapitulasi & evaluasi berbasis data akurat.'
+      ];
+      let pIdx = 0;
+      let cIdx = 0;
+      let deleting = false;
+
+      function tickTypewriter() {
+        if (reducedMotion) {
+          typeEl.textContent = phrases[0];
+          return;
+        }
+        const current = phrases[pIdx];
+        if (!deleting) {
+          cIdx++;
+          typeEl.textContent = current.slice(0, cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            return setTimeout(tickTypewriter, 2000);
+          }
+          setTimeout(tickTypewriter, 48);
+        } else {
+          cIdx--;
+          typeEl.textContent = current.slice(0, cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            return setTimeout(tickTypewriter, 420);
+          }
+          setTimeout(tickTypewriter, 26);
+        }
+      }
+      tickTypewriter();
+
+      /* ---------- 6. Animated Metric Counters ---------- */
+      document.querySelectorAll('.counter').forEach((counter) => {
+        const target = Number(counter.dataset.target || 0);
+        const suffix = counter.dataset.suffix || '';
+        if (reducedMotion) {
+          counter.textContent = `${target}${suffix}`;
+          return;
+        }
+        const duration = 1100;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          counter.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+
+      /* ---------- 7. Hero 3D Tilt & Spotlight Tracking ---------- */
+      const heroTilt = document.getElementById('hero-tilt');
+      if (heroTilt && !reducedMotion) {
+        heroTilt.addEventListener('pointermove', (e) => {
+          const rect = heroTilt.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          heroTilt.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
+        });
+        heroTilt.addEventListener('pointerleave', () => {
+          heroTilt.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      document.querySelectorAll('[data-spotlight]').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      /* ---------- 8. Scroll Reveal ---------- */
+      const reveals = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => {
+        if (!el.classList.contains('visible')) revealObserver.observe(el);
+      });
+
+      /* ---------- 9. Interactive Requirement Checklist ---------- */
+      const reqChecks = document.querySelectorAll('.req-check');
+      const reqBar = document.getElementById('req-bar');
+      const reqPercent = document.getElementById('req-percent');
+      const reqMessage = document.getElementById('req-message');
+
+      function updateChecklist() {
+        let done = 0;
+        reqChecks.forEach((cb) => {
+          cb.closest('.check-item').classList.toggle('checked', cb.checked);
+          if (cb.checked) done++;
+        });
+        const pct = Math.round((done / reqChecks.length) * 100);
+        reqBar.style.width = `${pct}%`;
+        reqPercent.textContent = `${pct}%`;
+
+        if (pct === 100) {
+          reqMessage.textContent = 'Mantap! Seluruh syarat terpenuhi — silakan isi formulir pendaftaran di bawah.';
+          reqMessage.style.color = '#67e8f9';
+        } else if (pct > 0) {
+          reqMessage.textContent = `${done} dari ${reqChecks.length} syarat terpenuhi. Lanjutkan hingga 100%.`;
+          reqMessage.style.color = '#93c5fd';
+        } else {
+          reqMessage.textContent = 'Centang seluruh persyaratan untuk memastikan kamu siap mendaftar.';
+          reqMessage.style.color = '#94a3b8';
+        }
+      }
+      reqChecks.forEach((cb) => cb.addEventListener('change', updateChecklist));
+
+      /* ---------- 10. Local Storage & Safe Rendering ---------- */
+      const historyList = document.getElementById('history-list');
+      const historyCount = document.getElementById('history-count');
+      const btnClearHistory = document.getElementById('btn-clear-history');
+
+      function getRegistrations() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveRegistrations(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch {
+          showToast('Penyimpanan browser penuh atau dibatasi.');
+        }
+      }
+
+      function renderHistory() {
+        const list = getRegistrations();
+        historyCount.textContent = `${list.length} Data`;
+        btnClearHistory.style.display = list.length > 0 ? 'inline-block' : 'none';
+        historyList.textContent = '';
+
+        if (list.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'history-empty';
+          empty.textContent = 'Belum ada pendaftaran tercatat di perangkat ini.';
+          historyList.appendChild(empty);
+          return;
+        }
+
+        list.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'history-item';
+
+          const info = document.createElement('div');
+          info.className = 'history-info';
+
+          const title = document.createElement('strong');
+          title.textContent = item.nim ? `${item.nama} (${item.nim})` : item.nama;
+
+          const meta = document.createElement('span');
+          const statusLabel = item.synced ? '✓ Terkirim ke Sheet' : 'Demo lokal';
+          meta.textContent = `${item.id} • ${item.kontak} • ${item.waktu} • ${statusLabel}`;
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const actions = document.createElement('div');
+          actions.className = 'history-actions';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-icon-sm';
+          copyBtn.textContent = 'Salin Kode';
+          copyBtn.addEventListener('click', () => copyToClipboard(item.id));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-icon-sm danger';
+          delBtn.textContent = 'Hapus';
+          delBtn.addEventListener('click', () => {
+            const next = getRegistrations().filter((x) => x.id !== item.id);
+            saveRegistrations(next);
+            renderHistory();
+            showToast(`Riwayat lokal ${item.id} dihapus.`);
+          });
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(delBtn);
+          row.appendChild(info);
+          row.appendChild(actions);
+          historyList.appendChild(row);
+        });
+      }
+
+      let clearArmed = false;
+      let clearTimer = null;
+      btnClearHistory.addEventListener('click', () => {
+        if (!clearArmed) {
+          clearArmed = true;
+          btnClearHistory.textContent = 'Klik Lagi untuk Hapus';
+          clearTimer = setTimeout(() => {
+            clearArmed = false;
+            btnClearHistory.textContent = 'Hapus Semua';
+          }, 3000);
+          return;
+        }
+        clearTimeout(clearTimer);
+        clearArmed = false;
+        btnClearHistory.textContent = 'Hapus Semua';
+        saveRegistrations([]);
+        renderHistory();
+        showToast('Seluruh riwayat lokal berhasil dibersihkan.');
+      });
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(`Kode "${text}" disalin.`));
+        } else {
+          const temp = document.createElement('input');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+          showToast(`Kode "${text}" disalin.`);
+        }
+      }
+
+      /* ---------- 11. Form Validation, Submit to Google Sheets & Modal ---------- */
+      const form = document.getElementById('form-spd');
+      const btnSubmit = document.getElementById('btn-submit');
+      const btnLabel = btnSubmit.querySelector('.btn-label');
+      const modal = document.getElementById('success-modal');
+      const modalSubtitle = document.getElementById('modal-subtitle');
+      const modalCode = document.getElementById('modal-code');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalClose = document.getElementById('modal-close');
+      const modalOk = document.getElementById('modal-ok');
+      const btnCopyCode = document.getElementById('btn-copy-code');
+
+      let latestCode = '';
+
+      function setFieldError(id, msg) {
+        const input = document.getElementById(id);
+        const err = document.getElementById(`err-${id}`);
+        input.classList.toggle('has-error', Boolean(msg));
+        err.textContent = msg;
+      }
+
+      function generateCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let rand = '';
+        for (let i = 0; i < 4; i++) {
+          rand += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return `SPD-26-${rand}`;
+      }
+
+      function openModal(data) {
+        latestCode = data.id;
+        modalCode.textContent = data.id;
+        modalSubtitle.textContent = data.synced
+          ? 'Data berhasil terkirim ke spreadsheet panitia. Simpan kode registrasi di bawah ini.'
+          : 'Mode demo lokal: data tersimpan di browser perangkat ini. Simpan kode registrasi di bawah ini.';
+
+        modalSummary.textContent = '';
+
+        const rows = [
+          ['Nama', data.nama],
+          ['NIM', data.nim || '-'],
+          ['Kontak', data.kontak],
+          ['Waktu', data.waktu],
+          ['Status', data.synced ? 'Terkirim ke Google Sheets' : 'Tersimpan Lokal (Demo)']
+        ];
+        rows.forEach(([label, val]) => {
+          const line = document.createElement('div');
+          const b = document.createElement('strong');
+          b.style.color = '#e0f2fe';
+          b.textContent = `${label}: `;
+          line.appendChild(b);
+          line.appendChild(document.createTextNode(val));
+          modalSummary.appendChild(line);
+        });
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2);
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      function finishSubmit(entry) {
+        const existing = getRegistrations();
+        existing.unshift(entry);
+        saveRegistrations(existing);
+        renderHistory();
+
+        form.reset();
+        btnSubmit.classList.remove('loading');
+        btnLabel.textContent = 'Kirim Pendaftaran';
+        openModal(entry);
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modalOk.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+      btnCopyCode.addEventListener('click', () => copyToClipboard(latestCode));
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const nama = document.getElementById('nama').value.trim();
+        const nim = document.getElementById('nim').value.trim();
+        const kontak = document.getElementById('kontak').value.trim();
+        const alasan = document.getElementById('alasan').value.trim();
+
+        let valid = true;
+
+        if (nama.length < 3) {
+          setFieldError('nama', 'Masukkan nama lengkap minimal 3 karakter.');
+          valid = false;
+        } else {
+          setFieldError('nama', '');
+        }
+
+        if (nim && !/^\d{6,12}$/.test(nim)) {
+          setFieldError('nim', 'NIM harus berupa 6–12 digit angka.');
+          valid = false;
+        } else {
+          setFieldError('nim', '');
+        }
+
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kontak);
+        const isPhone = /^(\+62|62|0)8\d{7,12}$/.test(kontak.replace(/[\s-]/g, ''));
+        if (!isEmail && !isPhone) {
+          setFieldError('kontak', 'Masukkan format email atau nomor WhatsApp yang valid.');
+          valid = false;
+        } else {
+          setFieldError('kontak', '');
+        }
+
+        if (alasan.length < 10) {
+          setFieldError('alasan', 'Tuliskan motivasi singkat minimal 10 karakter.');
+          valid = false;
+        } else {
+          setFieldError('alasan', '');
+        }
+
+        if (!valid) {
+          showToast('Mohon periksa kembali isian yang ditandai merah.');
+          return;
+        }
+
+        btnSubmit.classList.add('loading');
+        btnLabel.textContent = isSheetConfigured ? 'Mengirim...' : 'Memproses...';
+
+        const now = new Date();
+        const waktu = now.toLocaleString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        const entry = {
+          id: generateCode(),
+          nama,
+          nim,
+          kontak,
+          alasan,
+          waktu,
+          synced: false
+        };
+
+        if (isSheetConfigured) {
+          try {
+            // URLSearchParams mengirim application/x-www-form-urlencoded tanpa preflight OPTIONS (aman CORS)
+            const payload = new URLSearchParams({
+              id: entry.id,
+              nama: entry.nama,
+              nim: entry.nim,
+              kontak: entry.kontak,
+              alasan: entry.alasan,
+              waktu: entry.waktu
+            });
+
+            const res = await fetch(GOOGLE_SCRIPT_URL.trim(), {
+              method: 'POST',
+              body: payload
+            });
+
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status}`);
+            }
+
+            const result = await res.json();
+            if (result.status !== 'success') {
+              throw new Error(result.message || 'Gagal menyimpan data.');
+            }
+
+            entry.synced = true;
+            finishSubmit(entry);
+          } catch (err) {
+            console.error('Gagal kirim ke Google Sheets:', err);
+            btnSubmit.classList.remove('loading');
+            btnLabel.textContent = 'Kirim Pendaftaran';
+            showToast('Gagal mengirim ke spreadsheet. Periksa koneksi atau URL Web App.');
+          }
+          return;
+        }
+
+        // Mode demo lokal (jika GOOGLE_SCRIPT_URL belum diisi)
+        setTimeout(() => finishSubmit(entry), 620);
+      });
+
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
