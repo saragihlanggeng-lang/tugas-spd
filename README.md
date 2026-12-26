@@ -1,2 +1,0 @@
-# tugas-spd
-keahlian spd
